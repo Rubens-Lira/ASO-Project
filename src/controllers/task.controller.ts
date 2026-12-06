@@ -31,9 +31,9 @@ export class TaskController {
   }
 
   async createTask(req: Request, res: Response) {
-    const { title, description, duedate, type_id } = req.body;
+    const { title, description, dueDate, type_id } = req.body;
     try {
-      const newTask = await Task.create({ title, description, duedate, type_id });
+      const newTask = await Task.create({ title, description, dueDate, type_id });
       res.status(201).json(newTask);
     } catch (error) {
       console.error("Error creating task:", error);
@@ -87,7 +87,7 @@ export class TaskController {
       return res.status(400).json({ error: "Invalid id" });
     }
 
-    const { title, description, duedate, type_id } = req.body;
+    const { title, description, dueDate, type_id } = req.body;
     try {
       const task = await Task.findByPk(id);
       if (!task) {
@@ -95,7 +95,7 @@ export class TaskController {
       }
       if (title !== undefined) task.set("title", title);
       if (description !== undefined) task.set("description", description);
-      if (duedate !== undefined) task.set("duedate", duedate);
+      if (dueDate !== undefined) task.set("dueDate", dueDate);
       if (type_id !== undefined) task.set("type_id", type_id);
       await task.save();
       res.json(task);
